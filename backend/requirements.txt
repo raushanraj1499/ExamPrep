@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+pydantic>=2.10,<3
+python-dotenv>=1.0,<2
+PyMuPDF>=1.25,<2
+numpy>=2.2,<3
+sentence-transformers>=3.4,<6
+groq>=0.20,<1
+

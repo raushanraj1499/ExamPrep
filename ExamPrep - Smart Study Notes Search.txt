@@ -1,0 +1,87 @@
+ExamPrep — Smart Study Notes Search
+
+1. What exactly does this project do?
+Imagine you're preparing for an exam and have uploaded five lecture PDFs containing 200 pages.
+
+Normally, you would have to open each PDF and search for keywords manually.
+
+With ExamPrep, you could ask:
+How does an LSTM overcome the vanishing gradient problem?
+
+The application would search across your uploaded documents and return the most relevant sections, even if those sections use different wording.
+
+For example:
+Search results
+
+Example
+
+RNN_LSTM.pdf — Page 12
+Result #1
+
+"The cell state and gating mechanism help preserve information over long sequences and reduce vanishing gradient difficulties."
+
+Neural_Networks.pdf — Page 7
+Result #2
+
+"Traditional recurrent networks struggle to learn long-term dependencies because gradients can diminish during backpropagation."
+
+
+The main concept is that users can search by meaning, rather than exact keywords.
+2. Features you should implement
+Feature	What the user can do	Difficulty
+Upload PDFs	Upload multiple lecture PDFs	Easy
+Extract text	App reads text and records page numbers	Easy
+Semantic search	Ask questions in natural language	Medium
+Relevant snippets	Display top 3–5 matching passages	Easy
+Source references	Show PDF filename and page number	Easy
+Keyword vs semantic mode	Compare traditional and meaning-based search	Medium
+AI-generated answers	Generate an answer using retrieved passages	Optional
+
+My recommended scope: Complete the first five features, then add keyword vs semantic search if time permits.
+
+Don't start with a chatbot. Your core project is a document-search engine.
+
+3. How to approach the implementation
+Step A — Extract text from PDFs
+Use PyMuPDF to extract text page by page.
+
+Store each section like this:
+{    "file": "RNN_LSTM.pdf",    "page": 12,    "text": "LSTMs use input, forget and output gates..."}
+
+
+
+Step B — Split documents into chunks
+Suppose one page contains 1,000 words. Rather than embedding the whole page, split it into smaller passages of around 150–250 words, keeping page information.
+
+Why? Smaller passages help return a focused section instead of an entire lecture page.
+Step C — Generate embeddings
+Use the pretrained model all-MiniLM-L6-v2.
+model = SentenceTransformer("all-MiniLM-L6-v2")chunk_vectors = model.encode(chunks)
+
+
+
+Each chunk becomes a numerical vector representing its semantic content.
+Step D — Search
+When a user asks a question:
+1. Convert the question into an embedding.
+2. Compare it with all stored chunk embeddings.
+3. Rank chunks using cosine similarity.
+4. Return the top five chunks with their source references.
+You don't need a vector database for a few PDFs. You can compute similarity directly using NumPy or Sentence Transformers.
+Step E — Optional LLM feature
+If you want to explore RAG, add an Answer from Notes button.
+
+The app retrieves the top 3 relevant chunks and supplies them to an LLM with a prompt to answer only from that context.
+
+This demonstrates a basic RAG pipeline. However, it should be clearly separated from the core semantic search feature.
+4. What makes ExamPrep impressive?
+The best demonstration would be a search query that doesn't directly share keywords with the lecture text.
+
+For example, the user searches for "Why do early neural network layers stop learning?" and the system retrieves a section about vanishing gradients.
+
+You can demonstrate:
+- Semantic retrieval vs keyword matching.
+- Chunk size vs retrieval quality.
+- Why the application stores page references.
+- How you handle irrelevant questions or empty PDFs.
+This provides enough engineering material for an internship discussion without building a large AI system.
