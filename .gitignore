@@ -10,3 +10,6 @@ frontend/dist/
 *.log
 .DS_Store
 
+
+/ExamPrepPLAN.md
+/ExamPrep - Smart Study Notes Search.txt
